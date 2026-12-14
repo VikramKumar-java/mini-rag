@@ -1,0 +1,15 @@
+services:
+  mariadb:
+    image: mariadb:latest
+    container_name: docker-mariadb
+    environment:
+      MARIADB_DATABASE: mini_rag
+      MARIADB_USER: root
+      MARIADB_PASSWORD: Vikram@123
+    ports:
+      - "3309:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+
+volumes:
+  mariadb_data:
