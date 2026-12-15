@@ -59,6 +59,12 @@
 			<artifactId>spring-boot-starter-webmvc-test</artifactId>
 			<scope>test</scope>
 		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.ai</groupId>
+			<artifactId>spring-ai-rag</artifactId>
+		</dependency>
+
 		<!-- JDBC support: provides JdbcTemplate -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>

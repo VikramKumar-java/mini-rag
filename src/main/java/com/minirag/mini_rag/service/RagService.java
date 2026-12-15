@@ -6,6 +6,7 @@ import org.springframework.core.io.Resource;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+
 import java.util.Map;
 
 
@@ -26,20 +27,13 @@ public class RagService {
     public String generateAnswer(String query) {
 
         String context = documentRetrievalService.retrieveDocuments(query);
-        if(context == null || context.isBlank()){
+        if (context == null || context.isBlank()) {
             return "I dont have enough information in the provided documents";
         }
         PromptTemplate systemPromptTemplate = new PromptTemplate(systemResource);
         String systemPrompt = systemPromptTemplate.create().getContents();
         PromptTemplate userPromptTemplate = new PromptTemplate(userResource);
-        String userPrompt = String.valueOf(userPromptTemplate.create(Map.of(
-                "context", context,
-                "query", query
-        )));
-        return chatClient.prompt()
-                .system(systemPrompt)
-                .user(userPrompt)
-                .call()
-                .content();
+        String userPrompt = String.valueOf(userPromptTemplate.create(Map.of("context", context, "query", query)));
+        return chatClient.prompt().system(systemPrompt).user(userPrompt).call().content();
     }
 }
